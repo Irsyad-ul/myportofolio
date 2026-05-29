@@ -1,0 +1,372 @@
+.certificates-section {
+    padding: 7rem 2rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+.cert-bg-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        rgba(157,111,255,0.04) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.cert-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.cert-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.cert-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    margin: .5rem 0;
+}
+
+.cert-header h2 span {
+    color: var(--violet);
+}
+
+.cert-header p {
+    color: #7b8598;
+    font-size: .85rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* =========================
+   Slider
+========================= */
+
+.cert-slider-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1500px;
+    padding: 2rem 0;
+}
+
+.cert-carousel-track {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    cursor: grab;
+}
+
+.cert-carousel-track:active {
+    cursor: grabbing;
+}
+
+.cert-card-3d {
+    position: absolute;
+    width: 300px;
+    height: 380px;
+    transform-style: preserve-3d;
+    transition:
+        transform .6s cubic-bezier(0.25,1,0.5,1),
+        opacity .6s ease,
+        filter .6s ease;
+
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* =========================
+   Card
+========================= */
+
+.cert-card-inner {
+    width: 100%;
+    height: 100%;
+    background: rgba(20,24,36,.85);
+    border: 1px solid rgba(255,255,255,.04);
+    border-radius: 24px;
+    padding: 1.2rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,.5);
+    backdrop-filter: blur(12px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    position: relative;
+}
+
+.cert-badge-icon {
+    position: absolute;
+    top: -15px;
+    left: 25px;
+
+    width: 38px;
+    height: 38px;
+
+    background: linear-gradient(
+        135deg,
+        var(--violet),
+        #00b4ff
+    );
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+    font-size: .9rem;
+
+    box-shadow: 0 8px 20px rgba(157,111,255,.3);
+
+    z-index: 5;
+}
+
+.cert-image-holder {
+    width: 100%;
+    height: 210px;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    position: relative;
+
+    background: #0b0d16;
+}
+
+.cert-image-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cert-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(10,12,22,.75);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.cert-image-holder:hover .cert-card-overlay {
+    opacity: 1;
+}
+
+.cert-view-btn {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+
+    padding: .6rem 1.2rem;
+    border-radius: 30px;
+
+    color: #fff;
+    font-size: .8rem;
+
+    backdrop-filter: blur(8px);
+}
+
+.cert-card-details h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: .3rem;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cert-card-details p {
+    color: #5c677d;
+    font-size: .8rem;
+}
+
+/* =========================
+   Navigation
+========================= */
+
+.cert-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    background: rgba(30,37,56,.6);
+    border: 1px solid rgba(255,255,255,.05);
+
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    z-index: 10;
+
+    transition: .3s ease;
+}
+
+.cert-nav-btn:hover {
+    background: var(--violet);
+    border-color: var(--violet);
+
+    box-shadow:
+        0 0 20px rgba(157,111,255,.4);
+}
+
+.prev-btn {
+    left: -10px;
+}
+
+.next-btn {
+    right: -10px;
+}
+
+/* =========================
+   Progress
+========================= */
+
+.cert-progress-pagination {
+    width: 120px;
+    height: 3px;
+
+    background: rgba(255,255,255,.08);
+
+    margin: 2.5rem auto 0;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cert-progress-line {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--violet),
+        #00b4ff
+    );
+
+    transition: width .4s ease;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 768px) {
+
+    .cert-carousel-track {
+        height: 360px;
+    }
+
+    .cert-card-3d {
+        width: 240px;
+        height: 320px;
+    }
+
+    .cert-image-holder {
+        height: 150px;
+    }
+
+    .cert-nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* =========================
+   Certificate Modal
+========================= */
+
+.cert-modal {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(5, 8, 18, 0.92);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all .35s ease;
+
+    z-index: 9999;
+
+    backdrop-filter: blur(8px);
+}
+
+.cert-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cert-modal-image {
+    max-width: 90%;
+    max-height: 90vh;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 40px rgba(157,111,255,.2),
+        0 0 80px rgba(0,180,255,.1);
+
+    transform: scale(.9);
+    transition: transform .35s ease;
+}
+
+.cert-modal.active .cert-modal-image {
+    transform: scale(1);
+}
+
+.cert-modal-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+
+    font-size: 3rem;
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.cert-modal-close:hover {
+    color: var(--violet);
+    transform: rotate(90deg);
+}

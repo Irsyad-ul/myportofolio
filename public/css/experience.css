@@ -1,0 +1,651 @@
+/* ==========================================================================
+   EXPERIENCE SECTION (TIMELINE)
+   ========================================================================== */
+.experience-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem 0;
+}
+
+/* Garis Tengah Timeline */
+.experience-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--emerald), var(--violet), transparent);
+    opacity: 0.3;
+}
+
+.exp-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+/* Titik di tengah garis */
+.exp-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: var(--ink);
+    border: 3px solid var(--emerald);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 0 15px var(--emerald);
+}
+
+.exp-item:nth-child(even) .exp-dot {
+    border-color: var(--violet);
+    box-shadow: 0 0 15px var(--violet);
+}
+
+/* Kotak Konten */
+.exp-content {
+    width: 45%;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+}
+
+.exp-item:nth-child(odd) { flex-direction: row-reverse; }
+
+.exp-content:hover {
+    transform: translateY(-10px);
+    border-color: var(--emerald-dim);
+    background: rgba(0, 229, 160, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 160, 0.1);
+}
+
+.exp-item:nth-child(even) .exp-content:hover {
+    border-color: var(--violet-dim);
+    background: rgba(157, 111, 255, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(157, 111, 255, 0.1);
+}
+
+/* Styling Teks Dalam Card */
+.exp-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--emerald);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.exp-item:nth-child(even) .exp-date { color: var(--violet); }
+
+.exp-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.exp-company {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.exp-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #7a8599;
+}
+
+/* Foto Pengalaman */
+.exp-img-wrapper {
+    width: 45%;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.exp-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%);
+    transition: 0.5s ease;
+}
+
+.exp-content:hover ~ .exp-img-wrapper img, 
+.exp-img-wrapper:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* Responsive Experience */
+@media (max-width: 768px) {
+    .experience-container::before { left: 20px; }
+    .exp-dot { left: 20px; }
+    .exp-item { flex-direction: column !important; align-items: flex-start; padding-left: 50px; }
+    .exp-content, .exp-img-wrapper { width: 100%; margin-bottom: 1.5rem; }
+    .exp-img-wrapper { height: 200px; }
+}
+
+/* Styling Mini Galeri Dokumentasi di Dalam Card */
+.exp-gallery {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gallery-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #a0aec0;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Membagi 3 kolom sama rata */
+    gap: 0.5rem;
+}
+
+.gallery-item {
+    height: 75px; /* Tinggi thumbnail foto dokumentasi */
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #080d17;
+    transition: all 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%);
+    transition: all 0.3s ease;
+}
+
+/* Efek Hover untuk masing-masing foto dokumentasi kecil */
+.gallery-item:hover {
+    border-color: var(--emerald);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 229, 160, 0.2);
+}
+
+.exp-item:nth-child(even) .gallery-item:hover {
+    border-color: var(--violet);
+    box-shadow: 0 5px 15px rgba(157, 111, 255, 0.2);
+}
+
+.gallery-item:hover img {
+    filter: grayscale(0%);
+}
+
+/* =========================
+   EXPERIENCE SECTION
+========================= */
+
+.experience-section {
+
+    padding: 7rem 2rem;
+
+    background: var(--surface);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.experience-glow {
+
+    position: absolute;
+
+    top: 20%;
+    left: -10%;
+
+    width: 400px;
+    height: 400px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,229,160,0.03) 0%,
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+.experience-wrapper {
+
+    max-width: 1280px;
+
+    margin: 0 auto;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+.experience-header {
+
+    text-align: center;
+
+    margin-bottom: 5rem;
+}
+
+.experience-header h2 {
+
+    font-size:
+        clamp(1.8rem, 3vw, 2.6rem);
+
+    font-weight: 700;
+
+    color: #fff;
+
+    margin-top: .5rem;
+
+    letter-spacing: -.02em;
+}
+
+.experience-header h2 span {
+
+    color: var(--violet);
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-grid {
+
+    display: flex;
+
+    gap: 1rem;
+
+    margin-top: 1rem;
+
+    flex-wrap: wrap;
+}
+
+.gallery-item {
+
+    position: relative;
+
+    width: 140px;
+    height: 100px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    border:
+        1px solid rgba(255,255,255,.05);
+}
+
+.gallery-item img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform .4s ease;
+}
+
+.gallery-item:hover img {
+
+    transform: scale(1.05);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.gallery-overlay {
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(5,10,20,.72);
+
+    opacity: 0;
+
+    transition:
+        opacity .3s ease;
+
+    backdrop-filter: blur(4px);
+}
+
+.gallery-item:hover .gallery-overlay {
+
+    opacity: 1;
+}
+
+.gallery-overlay span {
+
+    padding: .6rem 1rem;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    color: #fff;
+
+    font-size: .8rem;
+
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+
+    transition: .3s ease;
+}
+
+.gallery-overlay span:hover {
+
+    border-color: #00e5a0;
+
+    box-shadow:
+        0 0 20px rgba(0,229,160,.25);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.gallery-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(4,8,18,.94);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        all .35s ease;
+
+    z-index: 9999;
+
+    backdrop-filter: blur(10px);
+}
+
+.gallery-modal.active {
+
+    opacity: 1;
+    visibility: visible;
+}
+
+.gallery-modal-image {
+
+    max-width: 90%;
+    max-height: 90vh;
+
+    border-radius: 20px;
+
+    transform: scale(.9);
+
+    transition:
+        transform .35s ease;
+
+    box-shadow:
+        0 0 40px rgba(0,229,160,.15),
+        0 0 80px rgba(157,111,255,.12);
+}
+
+.gallery-modal.active .gallery-modal-image {
+
+    transform: scale(1);
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.gallery-close {
+
+    position: absolute;
+
+    top: 25px;
+    right: 40px;
+
+    font-size: 3rem;
+
+    color: #fff;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.gallery-close:hover {
+
+    color: #00e5a0;
+
+    transform: rotate(90deg);
+}
+
+/* --- Experience Section Styles --- */
+.experience-section {
+    padding: 7rem 2rem;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+}
+
+.experience-section .glow-orb {
+    position: absolute;
+    top: 20%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,229,160,0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.experience-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0.5rem 0 0;
+    letter-spacing: -0.02em;
+}
+
+.text-violet {
+    color: var(--violet);
+}
+
+/* --- Gallery Grid Layout --- */
+.exp-gallery {
+    margin-top: 1.5rem;
+}
+
+.gallery-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #7a8599;
+    margin-bottom: 0.75rem;
+}
+
+.gallery-grid {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--border, #1a2540);
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.gallery-item:hover {
+    border-color: var(--emerald);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Zoom overlay effect using FontAwesome */
+.gallery-item::after {
+    content: '\f065';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* --- Lightbox Component Styles --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(4, 7, 13, 0.95);
+    backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.lightbox-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#expLightboxImg {
+    max-width: 85vw;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 229, 160, 0.2);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-nav:hover {
+    background: rgba(0, 229, 160, 0.1);
+    border-color: var(--emerald);
+    color: var(--emerald);
+}
+
+.lightbox-nav.prev { left: 1.5rem; }
+.lightbox-nav.next { right: 1.5rem; }
+
+#expLightboxCounter {
+    margin-top: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #7a8599;
+    letter-spacing: 0.1em;
+}
